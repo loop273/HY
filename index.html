@@ -103,8 +103,8 @@ if(label==='주연 전체')return nations.map(([title,ids])=>'<h3 class="realm">
 if(label==='천외')return '<h3 class="realm">천외 · 일인군단</h3><p>홀로 군단에 맞설 수 있다고 인정받은 강자들. 인마대전에서 유래한 칭호다.</p>'+roster([4,1,17,12,7,21])
 return roster(label==="래더가"?[11,4,8]:nations.flatMap(x=>x[1]).filter(id=>people.find(x=>+x[0]===id)[3]===label))+(groups[label]?support("단역",groups[label]):"")
 }
-function tabs(world,n=world?0:2){
-let labels=world?['전체','연대기','세 나라','제국의 권력과 천외','장소']:['천외','단역','주연 전체','황실','제국','영원교','래더가','바르가','연화국','마왕']
+function tabs(world,n=0){
+let labels=world?['전체','연대기','세 나라','제국의 권력과 천외','장소']:['주연 전체','황실','제국','영원교','래더가','바르가','연화국','마왕','천외','단역']
 document.querySelector('.tabs').innerHTML=labels.map((x,i)=>`<button class="${i==n?'on':''}" onclick="tabs(${world},${i})">${x}</button>`).join('')
 const chapter=n=>n==3?'<div class="grid place">'+cards(places)+'</div>':'<article>'+lore[n].map(([id,t,p])=>(id?'<img class="wide" src="https://raw.githubusercontent.com/loop273/FJ/main/FI'+id+'.webp" alt="'+places[id-50][1]+'">':'')+'<h3>'+t+'</h3><p>'+p+'</p>').join('')+'</article>'
 document.querySelector('#content').innerHTML=world?(n?chapter(n-1):labels.slice(1).map((label,i)=>'<h2 class="chapter"><small>0'+(i+1)+'</small>'+label+'</h2>'+chapter(i)).join('')):castView(labels[n])
