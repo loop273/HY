@@ -34,7 +34,7 @@ h1:after{content:'';position:absolute;bottom:-10px;left:1%;width:99%;height:12px
 .bio{container-type:inline-size;align-self:center}.short{font-size:min(16px,5cqi);white-space:nowrap}.short b{color:#e5c295}.bio details{border-top:1px solid #ffffff25}.bio details p{margin-top:0}.profile>img{max-height:82dvh;object-fit:contain}
 @media(max-width:760px){.profile>img{max-height:44dvh}.bio{padding:20px}}
 .person{container-type:inline-size}.person span{font-size:min(15px,8cqi);white-space:nowrap}.short{font-size:min(18px,6cqi)}.facts{display:grid;grid-template-columns:max-content 1fr;gap:10px 18px;border-top:1px solid #584635;padding:18px 0 0;font-size:15px;line-height:1.7}.facts dt{color:#dcb985}.facts dd{margin:0}.facts span{display:block}.unit{display:block;color:#dfbf91;font-size:15px}
-.bio .short{white-space:normal;font-size:clamp(13px,5.1cqi,17px);line-height:1.8;text-wrap:balance}</style>
+.bio .short{white-space:normal;font-size:clamp(13px,4.5cqi,16px);line-height:1.8;text-wrap:balance}</style>
 <header><a class=brand href="#home"><svg viewBox="0 0 40 46" fill="none" stroke="#d9b57e" stroke-width="1.6"><path d="M20 2l4 12 6-6-1 10 9-7-6 16H8L2 11l9 7-1-10 6 6zM8 31h24M11 35l9 9 9-9M20 13v27M15 21l5-6 5 6-5 5z"/></svg>반란&nbsp;<span>D-3</span></a><nav><a href="#comic">프롤로그</a><a href="#world">세계관</a><a href="#cast">캐릭터</a></nav></header><main></main><dialog></dialog>
 <script>
 const people=`15|엘라 로웬|21|황실
@@ -63,49 +63,169 @@ const places='동토/래더 공작가 저택/바르가 천막촌/산악지대/�
 const main=document.querySelector('main'),modal=document.querySelector('dialog')
 const img=(i,name='')=>'<img src="https://raw.githubusercontent.com/loop273/FJ/main/FI'+i+'.webp" alt="'+name+'">'
 const book='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>'
-const home=`<section class="hero"><img class="art" src="https://raw.githubusercontent.com/loop273/FJ/main/FI21.webp" alt="프렌"><div><div class="era">제국력 990년</div><h1>반란 <span>D-3</span></h1><p class="intro">대륙을 구한 영웅은 폭군이 되었다.<br>황제를 끌어내릴 반란까지, 앞으로 사흘.</p><a class="cta" href="#comic">${book} 프롤로그 읽기 <i>→</i></a></div><div class="controls"><button aria-label="이전 일러스트" onclick="slide(-1)">‹</button><b>01</b><span>／ &nbsp;03</span><button aria-label="다음 일러스트" onclick="slide(1)">›</button></div></section><div class="tiles">${[['comic',15,'PROLOGUE','프롤로그 만화'],['world',60,'WORLD','세계관'],['cast',4,'CHARACTERS','캐릭터']].map(([url,i,en,ko])=>`<a class="tile" href="#${url}">${img(i)}<small>${en}</small><strong>${ko}</strong></a>`).join('')}</div>`
+const home=`<section class="hero"><img class="art" src="https://raw.githubusercontent.com/loop273/FJ/main/FI21.webp" alt="프렌"><div><div class="era">제국력 990년</div><h1>반란 <span>D-3</span></h1><p class="intro">대륙을 구한 영웅이 폭군이 되었다.<br>사흘 뒤, 제국은 황제에게 칼을 겨눈다.</p><a class="cta" href="#comic">${book} 프롤로그 읽기 <i>→</i></a></div><div class="controls"><button aria-label="이전 일러스트" onclick="slide(-1)">‹</button><b>01</b><span>／ &nbsp;03</span><button aria-label="다음 일러스트" onclick="slide(1)">›</button></div></section><div class="tiles">${[['comic',15,'PROLOGUE','프롤로그 만화'],['world',60,'WORLD','세계관'],['cast',4,'CHARACTERS','캐릭터']].map(([url,i,en,ko])=>`<a class="tile" href="#${url}">${img(i)}<small>${en}</small><strong>${ko}</strong></a>`).join('')}</div>`
 let index=0
 function slide(d){index=(index+d+3)%3;let art=document.querySelector('.art');art.src='https://raw.githubusercontent.com/loop273/FJ/main/FI'+[21,15,4][index]+'.webp';art.alt=['프렌','엘라','릭스'][index];document.querySelector('.controls b').textContent='0'+(index+1)}
 const lore=[
-[[60,'인마대전','마신 스올의 계시를 받은 프렌이 마왕으로 각성했다. 해골 군단이 대륙을 휩쓸자 크로니아 제국과 북방의 바르가, 동방의 연화국이 손을 잡았다.'],[0,'제국력 983년 · 영웅의 탄생','크로니아의 황제가 삼국 연합군을 이끌고 마왕을 쓰러뜨렸다. 기나긴 전쟁이 끝나고 사람들은 평화를 되찾아 준 황제를 대륙의 영웅으로 떠받들었다.'],[50,'제국력 987년 · 북방 전쟁','황제는 마침내 바르가와의 전쟁을 결정했다. 한때 함께 싸웠던 두 군대가 북쪽 동토에서 서로에게 칼을 겨누었다.'],[61,'제국력 990년 · 반란 사흘 전','가뭄이 들고 곡식이 바닥났다. 물가는 치솟고 북방에서 전사 소식이 이어진다. 오만과 독선에 빠진 황제에게 등을 돌린 귀족들이 영원교와 은밀히 반란을 준비한다.']],
-[[60,'크로니아 제국','대륙 중앙의 강국. 여러 민족을 영원교 신앙으로 결속한 정교일치 국가다. 가뭄과 식량난, 물가 폭등으로 대륙의 패권을 가까스로 유지하고 있다.'],[52,'바르가 부족 연맹','북방 동토에 터를 잡은 부족들의 연맹. 경제와 문화의 규모는 세 나라 중 가장 작지만 무용을 숭상해 뛰어난 전사가 많다. 제국은 이들을 야만족이라 부른다.'],[57,'연화국','대륙 동쪽에서 곡물과 비단을 수출하는 왕국. 제국의 식량난을 이용해 무역 협상에서 우위를 점했다. 북방 전쟁이 길어질수록 식량과 무기를 팔아 막대한 이익을 거둔다.']],
-[[61,'황실과 귀족의회','황실은 친위대를 보유한 제국 최고의 통치 기관이다. 유력 귀족들로 구성된 의회에서는 황제를 지지하는 친황제파와 폐위를 꾀하는 반황제파가 대립한다.'],[54,'영원교','시간과 질서를 관장하는 영원의 신 크로노스를 섬긴다. 제국의 국교로 독립된 성기사단을 거느린다. 평화와 용서, 속죄를 가르치고 혼외 관계를 금하며 마신 스올을 배척한다.'],[0,'성녀와 황제','500년 전 강림한 성녀는 교단을 세우고 제국을 통치해 평화를 이뤘다. 전통적으로 진정한 성녀의 권위는 황제보다 높다. 그러나 200년 전 신탁이 끊기자 황제가 군사와 정치의 실권을 장악했다. 오늘날 성녀는 상징적인 자리로 남았다.'],[51,'천외 · 일인군단','홀로 군단에 맞설 수 있다고 세상이 인정한 강자를 일컫는다. 화력이 강해도 단독 전투에 한계가 있는 마법사는 제외된다. 한때 천외였던 황제도 방탕한 생활로 명예를 잃어 더는 이 칭호로 불리지 않는다.']]]
+ [
+  [
+   60,
+   "인마대전",
+   "마신 스올의 계시를 받은 프렌은 마왕이 되어 해골 군단을 이끌고 대륙을 휩쓸었다. 크로니아 제국과 북방의 바르가, 동방의 연화국은 마왕을 막기 위해 손을 잡았다."
+  ],
+  [
+   0,
+   "제국력 983년 · 대륙의 영웅",
+   "크로니아의 황제가 세 나라의 연합군을 이끌고 마왕을 쓰러뜨렸다. 오랜 전쟁이 끝나자 사람들은 대륙에 평화를 되찾아 준 황제를 영웅으로 떠받들었다."
+  ],
+  [
+   50,
+   "제국력 987년 · 북방 전쟁",
+   "평화는 4년 만에 깨졌다. 황제가 바르가와의 전쟁을 결정하면서 한때 나란히 싸웠던 두 나라의 병사들은 북방의 동토에서 서로에게 칼을 겨누게 됐다."
+  ],
+  [
+   61,
+   "제국력 990년 · 반란 사흘 전",
+   "가뭄으로 곡식이 귀해지고 물가는 하루가 다르게 치솟는다. 북방에서는 여전히 전사 소식이 들려온다. 황제가 누구의 충고에도 귀를 닫자, 그에게 등을 돌린 귀족들이 영원교와 손잡고 은밀히 반란을 준비한다."
+  ]
+ ],
+ [
+  [
+   60,
+   "크로니아 제국",
+   "대륙 한가운데 자리한 크로니아는 영원교 신앙을 중심으로 여러 민족을 하나로 묶어 왔다. 오랫동안 대륙의 패권을 쥐고 있었지만, 북방 전쟁에 가뭄과 식량난까지 겹치면서 그 지위가 흔들리고 있다."
+  ],
+  [
+   52,
+   "바르가 부족 연맹",
+   "북방의 얼어붙은 땅에 뿌리내린 부족들이 모여 이룬 연맹이다. 세 나라 중 경제와 문화의 규모가 가장 작다. 용맹을 으뜸으로 여기는 이곳에서 수많은 전사가 이름을 떨쳤다. 국경을 두고 맞선 제국은 이들을 야만족이라 부른다."
+  ],
+  [
+   57,
+   "연화국",
+   "대륙 동쪽의 연화국은 곡물과 비단을 수출해 부를 쌓았다. 식량이 다급한 제국을 상대로 유리한 교역 조건을 얻어 냈고, 북방 전쟁이 길어지면서 곡물과 무기 판매로 큰돈을 벌고 있다."
+  ]
+ ],
+ [
+  [
+   61,
+   "황실과 귀족의회",
+   "제국을 다스리는 황실은 황제를 곁에서 지키는 친위대를 따로 두고 있다. 제국의 유력 귀족들이 모이는 의회는 황제를 지지하는 친황제파와 그를 끌어내리려는 반황제파로 갈렸다."
+  ],
+  [
+   54,
+   "영원교",
+   "제국의 국교인 영원교는 시간과 질서를 관장하는 영원의 신 크로노스를 섬긴다. 평화와 용서, 속죄를 가르치며 혼외 관계를 금한다. 마신 스올을 배척하며 황실과는 독립된 성기사단을 거느린다."
+  ],
+  [
+   0,
+   "성녀와 황제",
+   "500년 전, 세상에 내려온 성녀는 교단을 세우고 제국을 다스리며 평화를 가져왔다. 진정한 성녀의 권위는 황제보다도 높았다. 그러나 200년 전 신탁이 끊긴 뒤 황제가 군사와 정치의 실권을 쥐었다. 오늘날 성녀의 자리는 상징으로만 남아 있다."
+  ],
+  [
+   51,
+   "천외 · 일인군단",
+   "홀로 군단을 상대할 수 있다고 세상이 인정한 이들을 천외라 부른다. 마법사는 아무리 강력한 마법을 구사해도 혼자 싸우는 데 한계가 있어 천외로 꼽히지 않는다. 황제 역시 한때 천외였으나 방탕한 생활로 명성을 잃은 뒤로는 아무도 그를 그렇게 부르지 않는다."
+  ]
+ ]
+]
 function cards(list){return list.map(([id,name])=>`<button class="card" onclick="show(${id})"><img loading="lazy" src="https://raw.githubusercontent.com/loop273/FJ/main/FI${id}.webp" alt="">${name}</button>`).join('')}
 const profiles={
-1:['아버지를 잃고 부족을 이끄는 대족장.','시그나와 자주 다투지만 가장 의지한다.'],
-2:['황제의 권세를 등에 업은 의회 의장.','깍듯한 말투 뒤에 사욕을 감춘다.'],
-3:['교단에서 자란 온화한 성녀.','마왕의 처형만큼은 양보하지 않는다.'],
-4:['북방 전선을 지휘하는 제국의 공작.','어릴 때부터 사냥터와 전장을 누볐다.'],
-5:['황제에게 직언했다가 파면된 전 의장.','딸 앞에서는 잔소리 많은 아버지다.'],
-6:['예법과 품위를 중시하는 황후.','아버지를 내친 남편을 믿지 못한다.'],
-7:['여왕이 군권을 맡긴 대장군.','제국군을 꺾을 날을 꿈꾸며 수련한다.'],
-8:['적국의 공작 릭스를 따르는 전사.','고향을 사랑하지만 배신자로 불린다.'],
-9:['북방 전쟁을 지휘하는 제국군 총사령관.','황도의 권력 다툼에는 거리를 둔다.'],
-10:['군인 집안에서 자란 친위기사단장.','황제에게 실망하고도 맹세를 지킨다.'],
-11:['북부 동토를 다스리는 래더가문의 가주.','딸에게 거는 기대만큼 엄격하다.'],
-12:['늘 미소로 사절을 맞는 연화국 여왕.','제국의 식량난을 협상의 기회로 삼는다.'],
-13:['제국과의 무역을 주도하는 상회장.','부를 쌓아 누나와 대등해지려 한다.'],
-14:['제국에서 유학한 바르가의 외교 사절.','아버지를 앗아 간 제국과 평화를 원한다.'],
-15:['자신을 구해 준 황제를 사모하는 시녀.','목소리가 떨려도 황제의 잘못을 짚는다.'],
-17:['제국군이 ‘회색 악몽’이라 부르는 전사.','전쟁으로 결혼을 약속한 연인을 잃었다.'],
-18:['평민에서 황제의 보좌관이 된 청년.','웃으며 말하는 동안에도 살길을 계산한다.'],
-19:['영원교를 이끄는 대주교이자 레아의 스승.','신념은 굳건하되 처사는 유연하다.'],
-20:['제국과의 무역 협상을 맡은 재상.','은퇴를 꿈꾸면서도 일이 없으면 불안하다.'],
-21:['황궁 지하에 갇힌 지 7년째인 마왕.','소꿉친구인 황제만을 친구로 여긴다.']}
+ "1": [
+  "아버지를 잃고 대족장 자리에 올랐다.",
+  "동생 시그나와 자주 다투지만 누구보다 의지한다."
+ ],
+ "2": [
+  "황제 앞에서는 예법 하나 어기는 법이 없다.",
+  "황제의 신임을 이용해 제 잇속을 챙긴다."
+ ],
+ "3": [
+  "어려서부터 교단에서 자라 교율을 따르며 살았다.",
+  "평소엔 온화해도 마왕만은 처형해야 한다고 믿는다."
+ ],
+ "4": [
+  "어릴 적부터 사냥터와 전장을 누볐다.",
+  "지금은 제국 유일의 천외로 북방 전선을 지휘한다."
+ ],
+ "5": [
+  "황제에게 쓴소리를 했다가 의장직을 잃었다.",
+  "딸 마스에게도 잔소리를 좀처럼 멈추지 못한다."
+ ],
+ "6": [
+  "아버지의 잔소리가 지겨워도 그 가르침은 지켜 왔다.",
+  "그런 아버지를 내친 남편을 이제는 믿을 수 없다."
+ ],
+ "7": [
+  "군권을 쥔 지금도 직접 선두에 선다.",
+  "제국군을 꺾고 연화국의 위세를 떨칠 날을 꿈꾼다."
+ ],
+ "8": [
+  "고향을 떠나 제국의 공작 릭스를 따르고 있다.",
+  "그 선택으로 누나 울카에게 배신자가 됐다."
+ ],
+ "9": [
+  "황궁의 권력 다툼보다 북방의 전황에 관심이 많다.",
+  "바르가에서는 황제보다 그를 더 증오한다."
+ ],
+ "10": [
+  "대대로 군인을 배출한 가문에서 자랐다.",
+  "황제에게 실망한 지금도 그의 곁을 지킨다."
+ ],
+ "11": [
+  "북부 영지를 침범하는 바르가를 증오한다.",
+  "후계자인 딸 릭스에게는 유독 엄격하다."
+ ],
+ "12": [
+  "늘 부드러운 미소로 제국 사절을 맞는다.",
+  "곡식이 귀해질수록 협상은 소연에게 유리해진다."
+ ],
+ "13": [
+  "제국으로 가는 곡물과 비단은 그의 손을 거친다.",
+  "언젠가 재력으로 누나와 어깨를 나란히 할 생각이다."
+ ],
+ "14": [
+  "아버지를 앗아 간 제국을 용서하지 못한다.",
+  "그래도 전쟁을 끝내기 위해 협상에 나선다."
+ ],
+ "15": [
+  "전쟁에서 자신을 구해 준 황제를 짝사랑한다.",
+  "고백할 용기는 없어도 직언할 용기는 있다."
+ ],
+ "17": [
+  "제국과의 전쟁에서 결혼을 약속한 연인을 잃었다.",
+  "제국군은 울카를 ‘회색 악몽’이라 부른다."
+ ],
+ "18": [
+  "타고난 말솜씨로 황제의 곁까지 올랐다.",
+  "속으로는 늘 제 살길부터 궁리한다."
+ ],
+ "19": [
+  "성녀 레아를 가르친 스승이자 교단의 수장이다.",
+  "믿음은 확고해도 사람을 대할 때는 융통성이 있다."
+ ],
+ "20": [
+  "여왕은 은퇴하고 싶다는 팽화에게 자꾸 일을 맡긴다.",
+  "정작 팽화도 일거리가 없으면 마음이 불안하다."
+ ],
+ "21": [
+  "인마대전에서 패한 뒤 황궁 지하에 갇힌 지 7년.",
+  "지금도 프렌에게 친구는 황제 한 사람뿐이다."
+ ]
+}
 const affiliation={
-1:'바르가 부족 연맹',2:'크로니아 귀족의회 · 친황제파',3:'영원교',4:'크로니아 제국 · 래더가문',5:'크로니아 제국 · 벨몬트 가문',6:'크로니아 황실 · 벨몬트 가문',7:'연화국 왕국군',8:'래더가문 · 릭스의 심복',9:'크로니아 제국군',10:'황실 친위기사단',11:'크로니아 제국 · 래더가문',12:'연화국 왕실',13:'연화국 최대 상회',14:'바르가 부족 연맹',15:'크로니아 황실',17:'바르가 부족 연맹',18:'크로니아 황실',19:'영원교',20:'연화국 조정',21:'마왕군'}
+1:'바르가 부족 연맹',2:'크로니아 귀족의회 · 친황제파',3:'영원교',4:'크로니아 제국 · 래더가문',5:'크로니아 제국 · 벨몬트 가문',6:'크로니아 황실 · 벨몬트 가문',7:'연화국 군대',8:'래더가문 · 릭스의 심복',9:'크로니아 제국군',10:'황실 친위기사단',11:'크로니아 제국 · 래더가문',12:'연화국 왕실',13:'연화국 최대 상회',14:'바르가 부족 연맹',15:'크로니아 황실',17:'바르가 부족 연맹',18:'크로니아 황실',19:'영원교',20:'연화국 조정',21:'마왕군'}
 const family={
 1:['아버지 · 선대 대족장(사망)','여동생 · 시그나'],
 14:['아버지 · 선대 대족장(사망)','오빠 · 군다르'],
 4:['어머니 · 세릭 래더'],11:['딸 · 릭스 래더'],
 5:['딸 · 마스 벨몬트','사위 · 황제'],6:['아버지 · 마누스 벨몬트','남편 · 황제'],
 8:['누나 · 울카'],17:['남동생 · 바르크'],
-12:['남동생 · 소현'],13:['누나 · 소연'],15:['부모 · 인마대전 중 사망']}
+12:['남동생 · 소현'],13:['누나 · 소연'],15:['부모님 · 인마대전 때 사망']}
 function unit(id){
 return [[24,'영원교'],[26,'래더가문'],[30,'바르가 부족 연맹'],[33,'마왕군'],[38,'연화국'],[40,'용병'],[48,'크로니아 제국'],[49,'크로니아 황실']].find(([end])=>id<=end)?.[1]}
 function show(id){
 let [,name,age,group]=[...people,...extras,...places].find(x=>x[0]==id)
-modal.innerHTML='<button class="close" aria-label="닫기" onclick="modal.close()">×</button>'+(age?`<div class="profile">${img(id,name)}<div class="bio"><small>${age}세</small><h2>${name}</h2><p class="short">${profiles[id].join("<br>")}</p><dl class="facts"><dt>소속</dt><dd>${affiliation[id]}</dd>${family[id]?'<dt>가족관계</dt><dd>'+family[id].map(line=>'<span>'+line+'</span>').join('')+'</dd>':''}</dl>${id==15?`<details><summary>스포일러 보기</summary><p>엘라는 자신이 진정한 성녀라는 사실을 아직 모른다.</p>${img(16,'성녀 엘라')}</details>`:''}</div></div>`:`<img class="wide" style="max-height:75vh;object-fit:contain" src="https://raw.githubusercontent.com/loop273/FJ/main/FI${id}.webp" alt=""><p style="text-align:center">${name}${id<50?'<span class="unit">소속 · '+unit(id)+'</span>':''}</p>`)
+modal.innerHTML='<button class="close" aria-label="닫기" onclick="modal.close()">×</button>'+(age?`<div class="profile">${img(id,name)}<div class="bio"><small>${age}세</small><h2>${name}</h2><p class="short">${profiles[id].join("<br>")}</p><dl class="facts"><dt>소속</dt><dd>${affiliation[id]}</dd>${family[id]?'<dt>가족관계</dt><dd>'+family[id].map(line=>'<span>'+line+'</span>').join('')+'</dd>':''}</dl>${id==15?`<details><summary>스포일러 보기</summary><p>진정한 성녀는 엘라다. 정작 본인은 그 사실을 모른다.</p>${img(16,'성녀 엘라')}</details>`:''}</div></div>`:`<img class="wide" style="max-height:75vh;object-fit:contain" src="https://raw.githubusercontent.com/loop273/FJ/main/FI${id}.webp" alt=""><p style="text-align:center">${name}${id<50?'<span class="unit">소속 · '+unit(id)+'</span>':''}</p>`)
 modal.showModal();modal.scrollTop=0}
 modal.onclick=e=>{if(e.target==modal)modal.close()}
 const nations=[
@@ -114,7 +234,27 @@ const nations=[
 ['연화국',[12,20,7,13]],
 ['마왕',[21]]]
 const brief={
-1:'부족을 이끄는 대족장',2:'탐욕스러운 의장',3:'원칙을 지키는 성녀',4:'제국 유일의 천외',5:'파면된 전 의장',6:'황제를 불신하는 황후',7:'여왕의 충신인 대장군',8:'릭스를 따르는 전사',9:'북방 전선의 총사령관',10:'충직한 친위기사단장',11:'래더가문의 가주',12:'야심 찬 연화국 여왕',13:'여왕의 동생이자 상회장',14:'평화를 꿈꾸는 사절',15:'황제를 사모하는 시녀',17:'회색 악몽이라 불린 전사',18:'처세에 능한 보좌관',19:'레아의 스승인 대주교',20:'협상에 능한 재상',21:'황제의 옛 친구이자 마왕'}
+ "1": "바르가의 대족장",
+ "2": "황제의 비호를 받는 의장",
+ "3": "영원교의 성녀",
+ "4": "북방을 지키는 공작",
+ "5": "귀족의회 전 의장",
+ "6": "크로니아의 황후",
+ "7": "연화국의 대장군",
+ "8": "릭스의 심복",
+ "9": "제국군 총사령관",
+ "10": "황실 친위기사단장",
+ "11": "래더가문의 가주",
+ "12": "연화국의 여왕",
+ "13": "연화국 최대 상회의 회장",
+ "14": "바르가의 외교 사절",
+ "15": "황제를 짝사랑하는 시녀",
+ "17": "바르가의 전사",
+ "18": "평민 출신의 황제 보좌관",
+ "19": "영원교의 대주교",
+ "20": "연화국의 재상",
+ "21": "황제의 소꿉친구이자 마왕"
+}
 function roster(ids){
 return '<div class="grid roster">'+ids.map(id=>{
 const person=people.find(x=>+x[0]===id)
@@ -133,7 +273,7 @@ if(label==='단역')return [
 ['마왕군',groups.마왕],['용병',groups.용병]
 ].map(([title,ids])=>support(title,ids)).join('')
 if(label==='주연 전체')return nations.map(([title,ids])=>'<h3 class="realm">'+title+'</h3>'+roster(ids)).join('')
-if(label==='천외')return '<h3 class="realm">천외 · 일인군단</h3><p>홀로 군단에 맞설 수 있다고 인정받은 강자들.</p>'+roster([21,4,1,17,12,7])
+if(label==='천외')return '<h3 class="realm">천외 · 일인군단</h3><p>홀로 군단에 맞설 수 있다고 세상이 인정한 이들을 천외라 부른다.</p>'+roster([21,4,1,17,12,7])
 return roster(label==="래더가문"?[11,4,8]:nations.flatMap(x=>x[1]).filter(id=>people.find(x=>+x[0]===id)[3]===label))+(groups[label]?support("단역",groups[label]):"")
 }
 function tabs(world,n=0){
