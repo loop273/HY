@@ -21,6 +21,16 @@ h1:after{content:'';position:absolute;bottom:-10px;left:1%;width:99%;height:12px
 .chapter:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#a87a49,transparent)}
 .chapter+.place{margin-top:30px}
 @media(max-width:760px){h1{font-size:min(19vw,94px)}.brand{font-size:min(5.5vw,24px)}}
+
+.realm{display:flex;align-items:center;gap:16px;margin:42px 0 18px;color:#edcd9f;font-size:clamp(21px,2vw,29px)}
+.realm:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#82613e,transparent)}
+.person{display:flex;flex-direction:column;text-align:left;min-width:0}
+.person img{width:100%;aspect-ratio:1;object-fit:cover;object-position:top;border:1px solid #634936}
+.person:hover img{border-color:#e3c088}
+.person strong{font-size:clamp(16px,1.5vw,21px);margin:13px 0 7px}
+.person span{color:#c9bfb7;font:15px/1.6 m;word-break:normal;text-wrap:balance}
+.grid.roster{row-gap:28px}
+@media(max-width:760px){.person span{font-size:clamp(12px,3.35vw,15px)}.grid.roster:not(.place){row-gap:22px}}
 </style>
 <header><a class=brand href="#home"><svg viewBox="0 0 40 46" fill="none" stroke="#d9b57e" stroke-width="1.6"><path d="M20 2l4 12 6-6-1 10 9-7-6 16H8L2 11l9 7-1-10 6 6zM8 31h24M11 35l9 9 9-9M20 13v27M15 21l5-6 5 6-5 5z"/></svg>반란&nbsp;<span>D-3</span></a><nav><a href="#comic">프롤로그</a><a href="#world">세계관</a><a href="#cast">캐릭터</a></nav></header><main></main><dialog></dialog>
 <script>
@@ -33,7 +43,7 @@ const people=`15|엘라 로웬|21|황실|황실 시녀|인마대전으로 가족
 11|세릭 래더|48|제국|래더 공작가 가주 · 귀족 원로|북부 동토를 다스리는 릭스의 어머니. 영지를 침범하는 바르가를 증오한다. 냉정하고 독설을 서슴지 않으며 딸에게 거는 기대만큼이나 엄격하게 가르친다.|분홍빛 마법진
 5|마누스 벨몬트|61|제국|벨몬트 가주 · 전 귀족의회 의장|신중하고 현실 감각이 뛰어난 정치가. 정세를 읽고 유연하게 대처하는 데 능하지만 황제에게 직언했다가 부당하게 파면됐다. 딸 마스 앞에서는 잔소리가 끊이지 않는다.|마도서와 붉은 마법진
 2|도락 하르덴|37|제국|현 귀족의회 의장|친황제파 귀족. 말을 꺼낼 때마다 온갖 격식과 미사여구를 동원한다. 황제의 권위를 등에 업고 재산과 권력을 불리는 데 여념이 없다.|마도서와 녹색 마법진
-8|바르크|25|제국|릭스의 심복|바르가 출신으로 울카의 동생이다. 과묵하고 냉철한 현실주의자이자 싸움을 즐기는 전사. 적국 귀족을 섬긴 탓에 누나에게 배신자로 낙인찍혔다.|전투도끼와 푸른 마력|부족을 사랑하기에 오명을 감수한다. 릭스를 황제로 옹립해 국경 전쟁을 끝낼 생각이다.
+8|바르크|25|바르가|릭스의 심복|바르가 출신으로 울카의 동생이다. 과묵하고 냉철한 현실주의자이자 싸움을 즐기는 전사. 적국 귀족을 섬긴 탓에 누나에게 배신자로 낙인찍혔다.|전투도끼와 푸른 마력|부족을 사랑하기에 오명을 감수한다. 릭스를 황제로 옹립해 국경 전쟁을 끝낼 생각이다.
 3|레아 세레스|24|영원교|영원교 성녀|어려서부터 교단에서 자랐다. 온화하고 독실하지만 교리에 관한 한 한 치도 물러서지 않는다. 교율에 따라 마왕을 처형해야 한다고 강하게 주장한다.|청백색 마법진과 신성 마법|성녀의 자리에 올랐으나 성녀의 기적은 일으키지 못한다.
 19|캐들론 아르덴|68|영원교|대주교 · 교단 지도자|레아의 스승이자 영원교를 이끄는 대주교. 신앙이 깊고 온화하다. 소신을 쉽게 굽히지 않으면서도 일을 처리할 때는 상황에 맞게 방법을 바꿀 줄 안다.|청백색 마법진
 1|군다르|33|바르가|대족장|선대 대족장인 아버지를 전쟁에서 잃고 제국에 맞서 부족을 지휘한다. 자존심이 강하고 강직하며 부족의 안위를 최우선으로 삼는다. 동생 시그나와 자주 다투지만 누구보다 의지한다.|천외 · 쌍도끼와 검은 마력
@@ -63,11 +73,48 @@ let [,name,age,group,role,story,power,secret]=[...people,...extras,...places].fi
 modal.innerHTML='<button class="close" aria-label="닫기" onclick="modal.close()">×</button>'+(age?`<div class="profile">${img(id,name)}<div class="bio"><small>${group} · ${age}세</small><h2>${name}</h2>${role}<p>${story}</p><hr><p>${power}</p>${secret?`<details><summary>비밀 보기 · 스포일러</summary><p>${secret}</p>${id==15?img(16,'성녀 엘라'):''}</details>`:''}</div></div>`:`<img class="wide" style="max-height:75vh;object-fit:contain" src="https://raw.githubusercontent.com/loop273/FJ/main/FI${id}.webp" alt=""><p style="text-align:center">${name}</p>`)
 modal.showModal();modal.scrollTop=0}
 modal.onclick=e=>{if(e.target==modal)modal.close()}
+const nations=[
+['크로니아 제국',[6,10,15,18,9,2,5,11,4,19,3]],
+['바르가 부족 연맹',[1,14,17,8]],
+['연화국',[12,20,7,13]],
+['마왕',[21]]]
+const brief={
+1:'부족을 이끌고 제국과 싸우는 대족장',
+2:'황권을 등에 업고 사익을 챙기는 의장',
+3:'마왕 처형을 주장하는 영원교 성녀',
+4:'북방 전선을 지키는 제국 유일의 천외',
+5:'황제에게 직언하다 파면된 전 의장',
+6:'아버지를 내친 황제를 불신하는 황후',
+7:'제국군 격파를 꿈꾸는 대장군',
+8:'릭스를 섬기는 바르가 출신 전사',
+9:'북방 전쟁을 지휘하는 제국군 총사령관',
+10:'황제에게 충성을 지키는 친위기사단장',
+11:'북부 동토를 다스리는 래더 가주',
+12:'제국의 식량난을 기회로 삼는 여왕',
+13:'제국 무역을 쥔 상회장 겸 여왕의 동생',
+14:'제국과의 평화를 꿈꾸는 외교 사절',
+15:'황제에게도 직언하는 독실한 시녀',
+17:'회색 악몽이라 불리는 도끼 전사',
+18:'처세에 능한 평민 출신 황제 보좌관',
+19:'영원교 대주교이자 레아의 스승',
+20:'제국과의 무역 협상을 이끄는 재상',
+21:'황궁에 갇힌 마왕이자 황제의 옛 친구'}
+function roster(ids){
+return '<div class="grid roster">'+ids.map(id=>{
+const person=people.find(x=>+x[0]===id)
+return `<button class="person" onclick="show(${id})"><img loading="lazy" src="https://raw.githubusercontent.com/loop273/FJ/main/FI${id}.webp" alt=""><strong>${person[1]}</strong><span>${brief[id]}</span></button>`
+}).join('')+'</div>'}
+function castView(label){
+if(label==='단역')return '<div class="grid">'+cards(extras)+'</div>'
+if(label==='주연 전체')return nations.map(([title,ids])=>'<h3 class="realm">'+title+'</h3>'+roster(ids)).join('')
+if(label==='천외')return '<h3 class="realm">천외 · 일인군단</h3><p>홀로 군단에 맞설 수 있다고 인정받은 강자들. 인마대전에서 유래한 칭호다.</p>'+roster([4,1,17,12,7,21])
+return roster(nations.flatMap(x=>x[1]).filter(id=>people.find(x=>+x[0]===id)[3]===label))
+}
 function tabs(world,n=0){
-let labels=world?['전체','연대기','세 나라','제국의 권력과 천외','장소']:['주연 전체','황실','제국','영원교','바르가','연화국','마왕','단역']
+let labels=world?['전체','연대기','세 나라','제국의 권력과 천외','장소']:['주연 전체','천외','황실','제국','영원교','바르가','연화국','마왕','단역']
 document.querySelector('.tabs').innerHTML=labels.map((x,i)=>`<button class="${i==n?'on':''}" onclick="tabs(${world},${i})">${x}</button>`).join('')
 const chapter=n=>n==3?'<div class="grid place">'+cards(places)+'</div>':'<article>'+lore[n].map(([id,t,p])=>(id?'<img class="wide" src="https://raw.githubusercontent.com/loop273/FJ/main/FI'+id+'.webp" alt="'+places[id-50][1]+'">':'')+'<h3>'+t+'</h3><p>'+p+'</p>').join('')+'</article>'
-document.querySelector('#content').innerHTML=world?(n?chapter(n-1):labels.slice(1).map((label,i)=>'<h2 class="chapter"><small>0'+(i+1)+'</small>'+label+'</h2>'+chapter(i)).join('')):'<div class="grid">'+cards(n==7?extras:people.filter(x=>!n||x[3]==labels[n]))+'</div>'
+document.querySelector('#content').innerHTML=world?(n?chapter(n-1):labels.slice(1).map((label,i)=>'<h2 class="chapter"><small>0'+(i+1)+'</small>'+label+'</h2>'+chapter(i)).join('')):castView(labels[n])
 }
 function render(){
 modal.close();index=0;const hash=location.hash,w=hash=='#world'
