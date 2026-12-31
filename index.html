@@ -36,8 +36,25 @@ h1:after{content:'';position:absolute;bottom:-10px;left:1%;width:99%;height:12px
 .person{container-type:inline-size}.person span{font-size:min(15px,8cqi);white-space:nowrap}.short{font-size:min(18px,6cqi)}.facts{display:grid;grid-template-columns:max-content 1fr;gap:10px 18px;border-top:1px solid #584635;padding:18px 0 0;font-size:15px;line-height:1.7}.facts dt{color:#dcb985}.facts dd{margin:0}.facts span{display:block}.unit{display:block;color:#dfbf91;font-size:15px}
 .bio .short{white-space:normal;font-size:clamp(13px,4.5cqi,16px);line-height:1.8;text-wrap:balance}.rank{font:15px m;color:#e3bf8d;letter-spacing:.04em}.bio h2{margin:9px 0 16px}.bio .short{font-size:clamp(13px,4.15cqi,16px);line-height:1.72;text-wrap:pretty;word-break:normal}.facts{gap:9px 18px}.facts dd{word-break:normal}.close{z-index:2}
 @media(max-width:760px){.profile>img{max-height:36dvh}.bio h2{font-size:26px}.facts,.rank{font-size:14px}.bio{padding:18px 20px}}
+h1{width:clamp(300px,33vw,580px);margin:26px 0 28px;filter:drop-shadow(0 3px 8px #07060bb0)}
+h1:after{display:none}
+h1 .wordmark,.brand .wordmark{display:block;width:100%;height:auto;margin:0}
+.brand .wordmark{width:116px}
+.brand svg:first-child{stroke:#cec4ba;width:28px}
+@media(max-width:760px){h1{width:min(80vw,390px);margin:18px 0}.brand .wordmark{width:min(29vw,112px)}}
 </style>
-<header><a class=brand href="#home"><svg viewBox="0 0 40 46" fill="none" stroke="#d9b57e" stroke-width="1.6"><path d="M20 2l4 12 6-6-1 10 9-7-6 16H8L2 11l9 7-1-10 6 6zM8 31h24M11 35l9 9 9-9M20 13v27M15 21l5-6 5 6-5 5z"/></svg>반란&nbsp;<span>D-3</span></a><nav><a href="#comic">프롤로그</a><a href="#world">세계관</a><a href="#cast">캐릭터</a></nav></header><main></main><dialog></dialog>
+<header><a aria-label="반란 D-3 홈" class=brand href="#home"><svg viewBox="0 0 40 46" fill="none" stroke="#d9b57e" stroke-width="1.6"><path d="M20 2l4 12 6-6-1 10 9-7-6 16H8L2 11l9 7-1-10 6 6zM8 31h24M11 35l9 9 9-9M20 13v27M15 21l5-6 5 6-5 5z"/></svg><svg xmlns="http://www.w3.org/2000/svg" class="wordmark" aria-hidden="true" viewBox="0 0 400 112">
+<g fill="#e8e4df" fill-rule="evenodd">
+<path d="M2 10L19 14V31H44V15L58 9V58L52 63H6V16ZM19 37V57H44V37Z"/>
+<path d="M63 3L84 8V33H93L99 27L104 40H84V66L71 75V12ZM12 72L31 76V94H75L86 87L90 101H21L17 97V79Z"/>
+<path d="M110 12H153L159 8L169 14L165 18V39H128V56L166 52L160 60L119 65L114 61V33H151V18H117Z"/>
+<path d="M170 3L191 8V33H200L206 27L211 40H191V66L178 75V12ZM119 72L138 76V94H182L193 87L197 101H128L124 97V79Z"/>
+</g>
+<g fill="#d54850" fill-rule="evenodd">
+<path d="M225 15H269L296 39V71L270 94H225L233 86V23ZM248 21V88H264L281 69V41L263 21Z"/>
+<path d="M301 55L311 50H331L337 47L329 59H309Z"/>
+<path d="M342 29L349 15H397L368 49H381L395 62V80L377 94H350L341 79L355 87H372L381 77V63L372 55H353L379 22H354Z"/>
+</g></svg></a><nav><a href="#comic">프롤로그</a><a href="#world">세계관</a><a href="#cast">캐릭터</a></nav></header><main></main><dialog></dialog>
 <script>
 const people=`15|엘라 로웬|21|황실
 6|마스 벨몬트|25|황실
@@ -65,7 +82,18 @@ const places='동토/래더 공작가 저택/바르가 천막촌/산악지대/�
 const main=document.querySelector('main'),modal=document.querySelector('dialog')
 const img=(i,name='')=>'<img src="https://raw.githubusercontent.com/loop273/FJ/main/FI'+i+'.webp" alt="'+name+'">'
 const book='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>'
-const home=`<section class="hero"><img class="art" src="https://raw.githubusercontent.com/loop273/FJ/main/FI21.webp" alt="프렌"><div><div class="era">제국력 990년</div><h1>반란 <span>D-3</span></h1><p class="intro">대륙을 구한 영웅이 폭군이 되었다.<br>사흘 뒤, 제국은 황제에게 칼을 겨눈다.</p><a class="cta" href="#comic">${book} 프롤로그 읽기 <i>→</i></a></div><div class="controls"><button aria-label="이전 일러스트" onclick="slide(-1)">‹</button><b>01</b><span>／ &nbsp;03</span><button aria-label="다음 일러스트" onclick="slide(1)">›</button></div></section><div class="tiles">${[['comic',15,'PROLOGUE','프롤로그 만화'],['world',60,'WORLD','세계관'],['cast',4,'CHARACTERS','캐릭터']].map(([url,i,en,ko])=>`<a class="tile" href="#${url}">${img(i)}<small>${en}</small><strong>${ko}</strong></a>`).join('')}</div>`
+const home=`<section class="hero"><img class="art" src="https://raw.githubusercontent.com/loop273/FJ/main/FI21.webp" alt="프렌"><div><div class="era">제국력 990년</div><h1 aria-label="반란 D-3"><svg xmlns="http://www.w3.org/2000/svg" class="wordmark" aria-hidden="true" viewBox="0 0 400 112">
+<g fill="#e8e4df" fill-rule="evenodd">
+<path d="M2 10L19 14V31H44V15L58 9V58L52 63H6V16ZM19 37V57H44V37Z"/>
+<path d="M63 3L84 8V33H93L99 27L104 40H84V66L71 75V12ZM12 72L31 76V94H75L86 87L90 101H21L17 97V79Z"/>
+<path d="M110 12H153L159 8L169 14L165 18V39H128V56L166 52L160 60L119 65L114 61V33H151V18H117Z"/>
+<path d="M170 3L191 8V33H200L206 27L211 40H191V66L178 75V12ZM119 72L138 76V94H182L193 87L197 101H128L124 97V79Z"/>
+</g>
+<g fill="#d54850" fill-rule="evenodd">
+<path d="M225 15H269L296 39V71L270 94H225L233 86V23ZM248 21V88H264L281 69V41L263 21Z"/>
+<path d="M301 55L311 50H331L337 47L329 59H309Z"/>
+<path d="M342 29L349 15H397L368 49H381L395 62V80L377 94H350L341 79L355 87H372L381 77V63L372 55H353L379 22H354Z"/>
+</g></svg></h1><p class="intro">대륙을 구한 영웅이 폭군이 되었다.<br>사흘 뒤, 제국은 황제에게 칼을 겨눈다.</p><a class="cta" href="#comic">${book} 프롤로그 읽기 <i>→</i></a></div><div class="controls"><button aria-label="이전 일러스트" onclick="slide(-1)">‹</button><b>01</b><span>／ &nbsp;03</span><button aria-label="다음 일러스트" onclick="slide(1)">›</button></div></section><div class="tiles">${[['comic',15,'PROLOGUE','프롤로그 만화'],['world',60,'WORLD','세계관'],['cast',4,'CHARACTERS','캐릭터']].map(([url,i,en,ko])=>`<a class="tile" href="#${url}">${img(i)}<small>${en}</small><strong>${ko}</strong></a>`).join('')}</div>`
 let index=0
 function slide(d){index=(index+d+3)%3;let art=document.querySelector('.art');art.src='https://raw.githubusercontent.com/loop273/FJ/main/FI'+[21,15,4][index]+'.webp';art.alt=['프렌','엘라','릭스'][index];document.querySelector('.controls b').textContent='0'+(index+1)}
 const lore=[
@@ -73,7 +101,7 @@ const lore=[
   [
    60,
    "인마대전",
-   "마신 스올의 계시를 받은 프렌은 마왕이 되어 해골 군단을 이끌고 대륙을 휩쓸었다. 크로니아 제국과 북방의 바르가, 동방의 연화국은 마왕을 막기 위해 손을 잡았다."
+   "마신 스올의 계시를 받은 프렌은 마왕이 되어 스켈레톤 군단을 이끌고 대륙을 휩쓸었다. 크로니아 제국과 북방의 바르가, 동방의 연화국은 마왕을 막기 위해 손을 잡았다."
   ],
   [
    0,
@@ -135,7 +163,7 @@ function cards(list){return list.map(([id,name])=>`<button class="card" onclick=
 const profiles={
  "1": "전사한 아버지의 뒤를 이은 바르가의 대족장. 자존심이 강해 동생 시그나와 자주 다투지만 누구보다 동생을 의지한다.",
  "2": "크로니아 귀족의회를 이끄는 친황제파 의장. 황제 앞에선 깍듯이 예를 갖추고 뒤에선 그 권세로 제 잇속을 챙긴다.",
- "3": "어려서부터 교단에서 자란 영원교의 성녀. 성품은 온화하지만 교율에 따라 마왕을 처형해야 한다는 뜻은 확고하다.",
+ "3": "영원교의 전통에 따라 추대된 명목상의 성녀. 평소에는 온화하지만 교율을 지키는 일에는 한 치의 양보도 없다.",
  "4": "세릭의 딸이자 북방을 지키는 래더가문의 후계자. 승부욕이 강해 어릴 적부터 사냥터와 전장을 누볐다.",
  "5": "황제에게 직언했다가 물러난 제국의 전 의회 의장. 신중한 정치가지만 딸 마스 앞에서는 잔소리 많은 아버지다.",
  "6": "예법과 품위를 중시하는 크로니아의 황후. 아버지 마누스를 부당하게 해임한 뒤로 남편인 황제를 믿지 못한다.",
@@ -152,7 +180,7 @@ const profiles={
  "18": "크로니아 황실의 평민 출신 보좌관. 뛰어난 말솜씨로 황제의 신임을 얻었지만 늘 제 살길부터 궁리한다.",
  "19": "영원교를 이끄는 대주교이자 성녀 레아의 스승. 신앙에는 흔들림이 없고 사람을 대할 때는 온화하고 유연하다.",
  "20": "제국과의 무역 협상을 맡은 연화국의 재상. 차분한 말솜씨로 협상을 이끌지만 정작 일이 없으면 안절부절못한다.",
- "21": "해골 군단을 이끄는 마왕이자 황제의 소꿉친구. 인류를 멸망시키겠다는 말조차 아이처럼 해맑게 꺼낸다."
+ "21": "스켈레톤 군단을 이끄는 마왕이자 황제의 소꿉친구. 인류를 멸망시키겠다는 말조차 아이처럼 해맑게 꺼낸다."
 }
 function unit(id){
 return [[24,'영원교'],[26,'래더가문'],[30,'바르가 부족 연맹'],[33,'마왕군'],[38,'연화국'],[40,'용병'],[48,'크로니아 제국'],[49,'크로니아 황실']].find(([end])=>id<=end)?.[1]}
@@ -169,7 +197,7 @@ const nations=[
 const brief={
  "1": "바르가의 대족장",
  "2": "황제의 비호를 받는 의장",
- "3": "영원교의 성녀",
+ "3": "영원교의 명목상 성녀",
  "4": "북방을 지키는 공작",
  "5": "귀족의회 전 의장",
  "6": "크로니아의 황후",
