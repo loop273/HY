@@ -33,29 +33,29 @@ h1:after{content:'';position:absolute;bottom:-10px;left:1%;width:99%;height:12px
 @media(max-width:760px){.person span{font-size:clamp(12px,3.35vw,15px)}.grid.roster:not(.place){row-gap:22px}}
 .bio{container-type:inline-size;align-self:center}.short{font-size:min(16px,5cqi);white-space:nowrap}.short b{color:#e5c295}.bio details{border-top:1px solid #ffffff25}.bio details p{margin-top:0}.profile>img{max-height:82dvh;object-fit:contain}
 @media(max-width:760px){.profile>img{max-height:44dvh}.bio{padding:20px}}
-</style>
+.person{container-type:inline-size}.person span{font-size:min(15px,8cqi);white-space:nowrap}.short{font-size:min(18px,6cqi)}</style>
 <header><a class=brand href="#home"><svg viewBox="0 0 40 46" fill="none" stroke="#d9b57e" stroke-width="1.6"><path d="M20 2l4 12 6-6-1 10 9-7-6 16H8L2 11l9 7-1-10 6 6zM8 31h24M11 35l9 9 9-9M20 13v27M15 21l5-6 5 6-5 5z"/></svg>반란&nbsp;<span>D-3</span></a><nav><a href="#comic">프롤로그</a><a href="#world">세계관</a><a href="#cast">캐릭터</a></nav></header><main></main><dialog></dialog>
 <script>
-const people=`15|엘라 로웬|21|황실|황실 시녀|목숨을 구해 준 황제를 짝사랑한다.|기도와 영원교의 가르침|자신을 평범한 시녀로 여기는 엘라가 바로 진짜 성녀다. 기적을 일으킬 때면 두 눈이 푸르게 물들고 푸른 마법진이 펼쳐진다.
-6|마스 벨몬트|25|황실|크로니아 황후|아버지를 파면한 황제를 불신한다.|황금빛 마법진
-10|샤른 로젠|27|황실|황실 친위기사단장|황제에게 실망해도 충성을 지킨다.|검과 민트색 마력
-18|위릭 베른|29|황실|황제 보좌관|살아남기 위해 누구에게나 맞춘다.|장창과 붉은 마력|반란 세력과 내통하며 황제와 반란군 사이를 오가는 이중 첩자다.
-9|발테르 그란트|59|제국|제국군 총사령관|정치와 거리를 두고 전선에 집중한다.|검과 붉은 마력
-4|릭스 래더|26|제국|북부 래더 공작|대검을 휘두르는 제국 유일의 천외다.|제국 유일의 천외 · 대검과 분홍빛 마력, 제국과 바르가의 검술을 결합한 검법|전쟁의 화신 프렌을 남몰래 숭배한다. 제국의 안정을 내세우지만 진짜 목적은 황위 찬탈이다.
-11|세릭 래더|48|제국|래더 공작가 가주|딸 릭스를 엄격하게 가르쳤다.|분홍빛 마법진
-5|마누스 벨몬트|61|제국|전 귀족의회 의장|황제에게 직언했다가 파면됐다.|마도서와 붉은 마법진
-2|도락 하르덴|37|제국|현 귀족의회 의장|황제의 권력으로 사익을 챙긴다.|마도서와 녹색 마법진
-8|바르크|25|바르가|릭스의 심복|릭스를 섬겨 누나 울카와 갈라섰다.|전투도끼와 푸른 마력|부족을 사랑하기에 오명을 감수한다. 릭스를 황제로 옹립해 국경 전쟁을 끝낼 생각이다.
-3|레아 세레스|24|영원교|영원교 성녀|교율에 따라 마왕 처형을 요구한다.|청백색 마법진과 신성 마법|성녀의 자리에 올랐으나 성녀의 기적은 일으키지 못한다.
-19|캐들론 아르덴|68|영원교|영원교 대주교|성녀 레아를 가르친 스승이다.|청백색 마법진
-1|군다르|33|바르가|대족장|전사한 아버지의 뒤를 이었다.|천외 · 쌍도끼와 검은 마력
-14|시그나|25|바르가|외교 사절|아버지를 잃고도 평화를 원한다.|대검과 청록색 마력
-17|울카|28|바르가|부족 전사 · 회색 악몽|전쟁에서 약혼자를 잃은 전사다.|천외 · 전투도끼와 하늘빛 마력
-12|소연|30|연화국|연화국 여왕|제국의 식량난을 협상에 이용한다.|천외 · 검과 흰 마력, 물 흐르듯 유려한 검술|온화한 얼굴 뒤에 연화국을 대륙의 패자로 만들겠다는 야망을 감추고 있다.
-20|팽화|27|연화국|연화국 재상|은퇴를 꿈꾸는 일벌레다.|두루마리와 분홍빛 동방 술진
-7|무진|29|연화국|대장군|제국군을 꺾기 위해 매일 수련한다.|천외 · 장창과 금빛 마력, 정석에 충실한 치밀한 창술
-13|소현|27|연화국|연화국 최대 상회 회장|재력으로 누나 소연을 넘보려 한다.|두루마리와 금빛 동방 술진
-21|프렌|28|마왕|마왕 · 황제의 소꿉친구|황궁 지하에 갇힌 지 7년째다.|천외 최강급 · 붉은 마기로 물든 팔과 발톱을 이용한 근접전, 대규모 해골 군단 소환`.split('\n').map(x=>x.split('|'))
+const people=`15|엘라 로웬|21|황실
+6|마스 벨몬트|25|황실
+10|샤른 로젠|27|황실
+18|위릭 베른|29|황실
+9|발테르 그란트|59|제국
+4|릭스 래더|26|제국
+11|세릭 래더|48|제국
+5|마누스 벨몬트|61|제국
+2|도락 하르덴|37|제국
+8|바르크|25|바르가
+3|레아 세레스|24|영원교
+19|캐들론 아르덴|68|영원교
+1|군다르|33|바르가
+14|시그나|25|바르가
+17|울카|28|바르가
+12|소연|30|연화국
+20|팽화|27|연화국
+7|무진|29|연화국
+13|소현|27|연화국
+21|프렌|28|마왕`.split('\n').map(x=>x.split('|'))
 const extras='교단 고위성기사/교단 사제/교단 성기사/래더가 마법사/래더가 흑기사/부족 전사/부족 주술사/부족민(여)/부족민(남)/스켈레톤 나이트/스켈레톤 로드/스켈레톤 메이지/왕국 신하(여)/왕국 신하(남)/왕국 음양술사/왕국 전사/왕국 정예전사/용병 마법사/용병 전사/제국 고위기사/제국 귀족(여)/제국 귀족(남)/제국 기사/제국 대마법사/제국 마법사/제국 평민(여)/제국 평민(남)/황실 친위대'.split('/').map((x,i)=>[22+i,x])
 const places='동토/래더 공작가 저택/바르가 천막촌/산악지대/성당/숲지대/연화국 궁궐/연화국/지하감옥/초원/크로니아 제국/크로니아 황궁'.split('/').map((x,i)=>[50+i,x])
 
@@ -64,15 +64,15 @@ const img=(i,name='')=>'<img src="https://raw.githubusercontent.com/loop273/FJ/m
 const book='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>'
 const home=`<section class="hero"><img class="art" src="https://raw.githubusercontent.com/loop273/FJ/main/FI21.webp" alt="프렌"><div><div class="era">제국력 990년</div><h1>반란 <span>D-3</span></h1><p class="intro">대륙을 구한 영웅은 폭군이 되었다.<br>황제를 끌어내릴 반란까지, 앞으로 사흘.</p><a class="cta" href="#comic">${book} 프롤로그 읽기 <i>→</i></a></div><div class="controls"><button aria-label="이전 일러스트" onclick="slide(-1)">‹</button><b>01</b><span>／ &nbsp;03</span><button aria-label="다음 일러스트" onclick="slide(1)">›</button></div></section><div class="tiles">${[['comic',15,'PROLOGUE','프롤로그 만화'],['world',60,'WORLD','세계관'],['cast',4,'CHARACTERS','캐릭터']].map(([url,i,en,ko])=>`<a class="tile" href="#${url}">${img(i)}<small>${en}</small><strong>${ko}</strong></a>`).join('')}</div>`
 let index=0
-function slide(d){index=(index+d+3)%3;let art=document.querySelector('.art');art.src='https://raw.githubusercontent.com/loop273/FJ/main/FI'+[21,16,4][index]+'.webp';art.alt=['프렌','엘라','릭스'][index];document.querySelector('.controls b').textContent='0'+(index+1)}
+function slide(d){index=(index+d+3)%3;let art=document.querySelector('.art');art.src='https://raw.githubusercontent.com/loop273/FJ/main/FI'+[21,15,4][index]+'.webp';art.alt=['프렌','엘라','릭스'][index];document.querySelector('.controls b').textContent='0'+(index+1)}
 const lore=[
 [[60,'인마대전','마신 스올의 계시를 받은 프렌이 마왕으로 각성했다. 해골 군단이 대륙을 휩쓸자 크로니아 제국과 북방의 바르가, 동방의 연화국이 손을 잡았다.'],[0,'제국력 983년 · 영웅의 탄생','크로니아의 황제가 삼국 연합군을 이끌고 마왕을 쓰러뜨렸다. 기나긴 전쟁이 끝나고 사람들은 평화를 되찾아 준 황제를 대륙의 영웅으로 떠받들었다.'],[50,'제국력 987년 · 북방 전쟁','황제는 마침내 바르가와의 전쟁을 결정했다. 한때 함께 싸웠던 두 군대가 북쪽 동토에서 서로에게 칼을 겨누었다.'],[61,'제국력 990년 · 반란 사흘 전','가뭄이 들고 곡식이 바닥났다. 물가는 치솟고 북방에서 전사 소식이 이어진다. 오만과 독선에 빠진 황제에게 등을 돌린 귀족들이 영원교와 은밀히 반란을 준비한다.']],
 [[60,'크로니아 제국','대륙 중앙의 강국. 여러 민족을 영원교 신앙으로 결속한 정교일치 국가다. 가뭄과 식량난, 물가 폭등으로 대륙의 패권을 가까스로 유지하고 있다.'],[52,'바르가 부족 연맹','북방 동토에 터를 잡은 부족들의 연맹. 경제와 문화의 규모는 세 나라 중 가장 작지만 무용을 숭상해 뛰어난 전사가 많다. 제국은 이들을 야만족이라 부른다.'],[57,'연화국','대륙 동쪽에서 곡물과 비단을 수출하는 왕국. 제국의 식량난을 이용해 무역 협상에서 우위를 점했다. 북방 전쟁이 길어질수록 식량과 무기를 팔아 막대한 이익을 거둔다.']],
 [[61,'황실과 귀족의회','황실은 친위대를 보유한 제국 최고의 통치 기관이다. 유력 귀족들로 구성된 의회에서는 황제를 지지하는 친황제파와 폐위를 꾀하는 반황제파가 대립한다.'],[54,'영원교','시간과 질서를 관장하는 영원의 신 크로노스를 섬긴다. 제국의 국교로 독립된 성기사단을 거느린다. 평화와 용서, 속죄를 가르치고 혼외 관계를 금하며 마신 스올을 배척한다.'],[0,'성녀와 황제','500년 전 강림한 성녀는 교단을 세우고 제국을 통치해 평화를 이뤘다. 전통적으로 진정한 성녀의 권위는 황제보다 높다. 그러나 200년 전 신탁이 끊기자 황제가 군사와 정치의 실권을 장악했다. 오늘날 성녀는 상징적인 자리로 남았다.'],[51,'천외 · 일인군단','인마대전에서 유래한 칭호로, 홀로 군단에 맞설 수 있다고 세상이 인정한 강자를 일컫는다. 화력이 강해도 단독 전투에 한계가 있는 마법사는 제외된다. 한때 천외였던 황제도 방탕한 생활로 명예를 잃어 더는 이 칭호로 불리지 않는다.']]]
 function cards(list){return list.map(([id,name])=>`<button class="card" onclick="show(${id})"><img loading="lazy" src="https://raw.githubusercontent.com/loop273/FJ/main/FI${id}.webp" alt="">${name}</button>`).join('')}
 function show(id){
-let [,name,age,group,role,story,power,secret]=[...people,...extras,...places].find(x=>x[0]==id)
-modal.innerHTML='<button class="close" aria-label="닫기" onclick="modal.close()">×</button>'+(age?`<div class="profile">${img(id,name)}<div class="bio"><small>${group} · ${age}세</small><h2>${name}</h2><p class="short"><b>${role}</b><br>${story}</p><details><summary>전투 정보</summary><p>${power}</p></details>${secret?`<details><summary>비밀 보기 · 스포일러</summary><p>${secret}</p>${id==15?img(16,'성녀 엘라'):''}</details>`:''}</div></div>`:`<img class="wide" style="max-height:75vh;object-fit:contain" src="https://raw.githubusercontent.com/loop273/FJ/main/FI${id}.webp" alt=""><p style="text-align:center">${name}</p>`)
+let [,name,age,group]=[...people,...extras,...places].find(x=>x[0]==id)
+modal.innerHTML='<button class="close" aria-label="닫기" onclick="modal.close()">×</button>'+(age?`<div class="profile">${img(id,name)}<div class="bio"><small>${group} · ${age}세</small><h2>${name}</h2><p class="short">${brief[id]}</p>${id==15?`<details><summary>스포일러 보기</summary><p>엘라는 자신이 진정한 성녀라는 사실을 아직 모른다.</p>${img(16,'성녀 엘라')}</details>`:''}</div></div>`:`<img class="wide" style="max-height:75vh;object-fit:contain" src="https://raw.githubusercontent.com/loop273/FJ/main/FI${id}.webp" alt=""><p style="text-align:center">${name}</p>`)
 modal.showModal();modal.scrollTop=0}
 modal.onclick=e=>{if(e.target==modal)modal.close()}
 const nations=[
@@ -81,26 +81,7 @@ const nations=[
 ['연화국',[12,20,7,13]],
 ['마왕',[21]]]
 const brief={
-1:'부족을 이끌고 제국과 싸우는 대족장',
-2:'황권을 등에 업고 사익을 챙기는 의장',
-3:'마왕 처형을 주장하는 영원교 성녀',
-4:'북방 전선을 지키는 제국 유일의 천외',
-5:'황제에게 직언하다 파면된 전 의장',
-6:'아버지를 내친 황제를 불신하는 황후',
-7:'제국군 격파를 꿈꾸는 대장군',
-8:'릭스를 섬기는 바르가 출신 전사',
-9:'북방 전쟁을 지휘하는 제국군 총사령관',
-10:'황제에게 충성을 지키는 친위기사단장',
-11:'북부 동토를 다스리는 래더 가주',
-12:'제국의 식량난을 기회로 삼는 여왕',
-13:'제국 무역을 쥔 상회장 겸 여왕의 동생',
-14:'제국과의 평화를 꿈꾸는 외교 사절',
-15:'황제에게도 직언하는 독실한 시녀',
-17:'회색 악몽이라 불리는 도끼 전사',
-18:'처세에 능한 평민 출신 황제 보좌관',
-19:'영원교 대주교이자 레아의 스승',
-20:'제국과의 무역 협상을 이끄는 재상',
-21:'황궁에 갇힌 마왕이자 황제의 옛 친구'}
+1:'부족을 이끄는 대족장',2:'탐욕스러운 의장',3:'원칙을 지키는 성녀',4:'제국 유일의 천외',5:'파면된 전 의장',6:'황제를 불신하는 황후',7:'여왕의 충신인 대장군',8:'릭스를 따르는 전사',9:'북방 전선의 총사령관',10:'충직한 친위기사단장',11:'래더 가문의 가주',12:'야심 찬 연화국 여왕',13:'여왕의 동생이자 상회장',14:'평화를 꿈꾸는 사절',15:'황제를 사모하는 시녀',17:'회색 악몽이라 불린 전사',18:'처세에 능한 보좌관',19:'레아의 스승인 대주교',20:'협상에 능한 재상',21:'황제의 옛 친구이자 마왕'}
 function roster(ids){
 return '<div class="grid roster">'+ids.map(id=>{
 const person=people.find(x=>+x[0]===id)
@@ -119,8 +100,8 @@ if(label==='주연 전체')return nations.map(([title,ids])=>'<h3 class="realm">
 if(label==='천외')return '<h3 class="realm">천외 · 일인군단</h3><p>홀로 군단에 맞설 수 있다고 인정받은 강자들. 인마대전에서 유래한 칭호다.</p>'+roster([4,1,17,12,7,21])
 return roster(label==="래더가"?[11,4,8]:nations.flatMap(x=>x[1]).filter(id=>people.find(x=>+x[0]===id)[3]===label))+(groups[label]?support("단역",groups[label]):"")
 }
-function tabs(world,n=0){
-let labels=world?['전체','연대기','세 나라','제국의 권력과 천외','장소']:['주연 전체','천외','황실','제국','영원교','래더가','바르가','연화국','마왕','단역']
+function tabs(world,n=world?0:2){
+let labels=world?['전체','연대기','세 나라','제국의 권력과 천외','장소']:['천외','단역','주연 전체','황실','제국','영원교','래더가','바르가','연화국','마왕']
 document.querySelector('.tabs').innerHTML=labels.map((x,i)=>`<button class="${i==n?'on':''}" onclick="tabs(${world},${i})">${x}</button>`).join('')
 const chapter=n=>n==3?'<div class="grid place">'+cards(places)+'</div>':'<article>'+lore[n].map(([id,t,p])=>(id?'<img class="wide" src="https://raw.githubusercontent.com/loop273/FJ/main/FI'+id+'.webp" alt="'+places[id-50][1]+'">':'')+'<h3>'+t+'</h3><p>'+p+'</p>').join('')+'</article>'
 document.querySelector('#content').innerHTML=world?(n?chapter(n-1):labels.slice(1).map((label,i)=>'<h2 class="chapter"><small>0'+(i+1)+'</small>'+label+'</h2>'+chapter(i)).join('')):castView(labels[n])
