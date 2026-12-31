@@ -34,7 +34,9 @@ h1:after{content:'';position:absolute;bottom:-10px;left:1%;width:99%;height:12px
 .bio{container-type:inline-size;align-self:center}.short{font-size:min(16px,5cqi);white-space:nowrap}.short b{color:#e5c295}.bio details{border-top:1px solid #ffffff25}.bio details p{margin-top:0}.profile>img{max-height:82dvh;object-fit:contain}
 @media(max-width:760px){.profile>img{max-height:44dvh}.bio{padding:20px}}
 .person{container-type:inline-size}.person span{font-size:min(15px,8cqi);white-space:nowrap}.short{font-size:min(18px,6cqi)}.facts{display:grid;grid-template-columns:max-content 1fr;gap:10px 18px;border-top:1px solid #584635;padding:18px 0 0;font-size:15px;line-height:1.7}.facts dt{color:#dcb985}.facts dd{margin:0}.facts span{display:block}.unit{display:block;color:#dfbf91;font-size:15px}
-.bio .short{white-space:normal;font-size:clamp(13px,4.5cqi,16px);line-height:1.8;text-wrap:balance}</style>
+.bio .short{white-space:normal;font-size:clamp(13px,4.5cqi,16px);line-height:1.8;text-wrap:balance}.rank{font:15px m;color:#e3bf8d;letter-spacing:.04em}.bio h2{margin:9px 0 16px}.bio .short{font-size:clamp(14px,4.2cqi,16px);line-height:1.72;text-wrap:pretty;word-break:normal}.facts{gap:9px 18px}.facts dd{word-break:normal}.close{z-index:2}
+@media(max-width:760px){.profile>img{max-height:36dvh}.bio h2{font-size:26px}.facts,.rank{font-size:14px}.bio{padding:18px 20px}}
+</style>
 <header><a class=brand href="#home"><svg viewBox="0 0 40 46" fill="none" stroke="#d9b57e" stroke-width="1.6"><path d="M20 2l4 12 6-6-1 10 9-7-6 16H8L2 11l9 7-1-10 6 6zM8 31h24M11 35l9 9 9-9M20 13v27M15 21l5-6 5 6-5 5z"/></svg>반란&nbsp;<span>D-3</span></a><nav><a href="#comic">프롤로그</a><a href="#world">세계관</a><a href="#cast">캐릭터</a></nav></header><main></main><dialog></dialog>
 <script>
 const people=`15|엘라 로웬|21|황실
@@ -131,89 +133,109 @@ const lore=[
 ]
 function cards(list){return list.map(([id,name])=>`<button class="card" onclick="show(${id})"><img loading="lazy" src="https://raw.githubusercontent.com/loop273/FJ/main/FI${id}.webp" alt="">${name}</button>`).join('')}
 const profiles={
- "1": [
-  "아버지를 잃고 대족장 자리에 올랐다.",
-  "동생 시그나와 자주 다투지만 누구보다 의지한다."
- ],
- "2": [
-  "황제 앞에서는 예법 하나 어기는 법이 없다.",
-  "황제의 신임을 이용해 제 잇속을 챙긴다."
- ],
- "3": [
-  "어려서부터 교단에서 자라 교율을 따르며 살았다.",
-  "평소엔 온화해도 마왕만은 처형해야 한다고 믿는다."
- ],
- "4": [
-  "어릴 적부터 사냥터와 전장을 누볐다.",
-  "지금은 제국 유일의 천외로 북방 전선을 지휘한다."
- ],
- "5": [
-  "황제에게 쓴소리를 했다가 의장직을 잃었다.",
-  "딸 마스에게도 잔소리를 좀처럼 멈추지 못한다."
- ],
- "6": [
-  "아버지의 잔소리가 지겨워도 그 가르침은 지켜 왔다.",
-  "그런 아버지를 내친 남편을 이제는 믿을 수 없다."
- ],
- "7": [
-  "군권을 쥔 지금도 직접 선두에 선다.",
-  "제국군을 꺾고 연화국의 위세를 떨칠 날을 꿈꾼다."
- ],
- "8": [
-  "고향을 떠나 제국의 공작 릭스를 따르고 있다.",
-  "그 선택으로 누나 울카에게 배신자가 됐다."
- ],
- "9": [
-  "황궁의 권력 다툼보다 북방의 전황에 관심이 많다.",
-  "바르가에서는 황제보다 그를 더 증오한다."
- ],
- "10": [
-  "대대로 군인을 배출한 가문에서 자랐다.",
-  "황제에게 실망한 지금도 그의 곁을 지킨다."
- ],
- "11": [
-  "북부 영지를 침범하는 바르가를 증오한다.",
-  "후계자인 딸 릭스에게는 유독 엄격하다."
- ],
- "12": [
-  "늘 부드러운 미소로 제국 사절을 맞는다.",
-  "곡식이 귀해질수록 협상은 소연에게 유리해진다."
- ],
- "13": [
-  "제국으로 가는 곡물과 비단은 그의 손을 거친다.",
-  "언젠가 재력으로 누나와 어깨를 나란히 할 생각이다."
- ],
- "14": [
-  "아버지를 앗아 간 제국을 용서하지 못한다.",
-  "그래도 전쟁을 끝내기 위해 협상에 나선다."
- ],
- "15": [
-  "전쟁에서 자신을 구해 준 황제를 짝사랑한다.",
-  "고백할 용기는 없어도 직언할 용기는 있다."
- ],
- "17": [
-  "제국과의 전쟁에서 결혼을 약속한 연인을 잃었다.",
-  "제국군은 울카를 ‘회색 악몽’이라 부른다."
- ],
- "18": [
-  "타고난 말솜씨로 황제의 곁까지 올랐다.",
-  "속으로는 늘 제 살길부터 궁리한다."
- ],
- "19": [
-  "성녀 레아를 가르친 스승이자 교단의 수장이다.",
-  "믿음은 확고해도 사람을 대할 때는 융통성이 있다."
- ],
- "20": [
-  "여왕은 은퇴하고 싶다는 팽화에게 자꾸 일을 맡긴다.",
-  "정작 팽화도 일거리가 없으면 마음이 불안하다."
- ],
- "21": [
-  "인마대전에서 패한 뒤 황궁 지하에 갇힌 지 7년.",
-  "지금도 프렌에게 친구는 황제 한 사람뿐이다."
- ]
+  "1": {
+    "role": "대족장",
+    "traits": "강직함 · 호전적 · 자존심이 강함",
+    "story": "아버지의 뒤를 이어 부족을 이끌고 있다. 제국과의 화친을 두고 동생 시그나와 자주 맞선다."
+  },
+  "2": {
+    "role": "귀족의회 의장",
+    "traits": "교활함 · 탐욕스러움 · 권력욕이 강함",
+    "story": "황제의 총애를 발판 삼아 제 재산을 불린다. 사소한 부탁 하나에도 온갖 미사여구를 붙인다."
+  },
+  "3": {
+    "role": "성녀",
+    "traits": "온화함 · 독실함 · 원칙주의",
+    "story": "어려서부터 교단에서 자라 교율을 삶의 기준으로 삼는다. 마왕을 처형해야 한다는 뜻만큼은 굽히지 않는다."
+  },
+  "4": {
+    "role": "공작 · 래더가문 후계자",
+    "traits": "사교적 · 야심가 · 승부욕이 강함",
+    "story": "어린 나이에 인마대전에 참전한 제국 유일의 천외. 지금은 북방의 군대를 이끌고 바르가와 맞서고 있다."
+  },
+  "5": {
+    "role": "전 귀족의회 의장",
+    "traits": "신중함 · 현실적 · 유연함",
+    "story": "황제에게 직언했다가 의장직에서 물러났다. 정계에선 노련한 협상가지만 딸에게는 잔소리 많은 아버지다."
+  },
+  "6": {
+    "role": "황후",
+    "traits": "이성적 · 예의 중시 · 자존심이 강함",
+    "story": "아버지가 부당하게 해임된 뒤 남편인 황제를 불신한다. 여전히 아버지의 조언만큼은 허투루 듣지 않는다."
+  },
+  "7": {
+    "role": "대장군",
+    "traits": "다혈질 · 완벽주의 · 충성심이 강함",
+    "story": "여왕의 신임을 받아 군권을 쥐고 직접 전선에 선다. 제국군을 꺾어 연화국의 힘을 증명하는 게 꿈이다."
+  },
+  "8": {
+    "role": "릭스의 심복",
+    "traits": "과묵함 · 냉철함 · 현실적",
+    "story": "바르가를 떠나 적국의 공작을 섬기고 있다. 누나에게 배신자로 불리면서도 여전히 부족을 아낀다."
+  },
+  "9": {
+    "role": "제국군 총사령관",
+    "traits": "침착함 · 결단력 · 실리 중시",
+    "story": "황도의 정쟁과 거리를 두고 북방 전쟁에 전념한다. 바르가 사람들은 황제보다도 그를 더 증오한다."
+  },
+  "10": {
+    "role": "황실 친위기사단장",
+    "traits": "강직함 · 다정함 · 책임감이 강함",
+    "story": "대대로 군인을 배출한 로젠 가문에서 자랐다. 황제가 변해 가는 모습에 실망하면서도 끝까지 곁을 지킨다."
+  },
+  "11": {
+    "role": "래더가문 가주",
+    "traits": "냉정함 · 신랄함 · 엄격함",
+    "story": "북방의 동토를 다스리는 귀족 원로. 영지를 지킬 후계자로 딸 릭스에게 큰 기대를 걸고 있다."
+  },
+  "12": {
+    "role": "여왕",
+    "traits": "여유로움 · 치밀함 · 결과 중시",
+    "story": "제국이 식량난에 빠지자 곡물 거래의 주도권을 쥐었다. 웃는 얼굴로 제국 사절을 맞으며 연화국에 유리한 조건을 끌어낸다."
+  },
+  "13": {
+    "role": "상회장",
+    "traits": "능청스러움 · 영리함 · 돈을 중시함",
+    "story": "제국에 수출하는 곡물과 비단을 관리한다. 언젠가 재력만으로 여왕인 누나와 대등해지려 한다."
+  },
+  "14": {
+    "role": "외교 사절",
+    "traits": "자신감 · 침착함 · 실용적",
+    "story": "한때 제국에서 유학한 바르가의 외교 사절. 아버지를 잃은 아픔을 안고도 평화를 위해 제국과 협상한다."
+  },
+  "15": {
+    "role": "황실 시녀",
+    "traits": "수줍음 · 성실함 · 독실함",
+    "story": "인마대전 때 자신을 구해 준 황제를 남몰래 연모한다. 황후가 있는 그를 향한 마음을 기도로 다스린다."
+  },
+  "17": {
+    "role": "부족 전사",
+    "traits": "호탕함 · 솔직함 · 승부욕이 강함",
+    "story": "제국과의 전쟁에서 결혼을 약속한 연인을 잃었다. 전장에서 울카와 맞선 제국군은 그녀를 ‘회색 악몽’이라 부른다."
+  },
+  "18": {
+    "role": "황제 보좌관",
+    "traits": "영리함 · 계산적 · 자기중심적",
+    "story": "평민 출신이지만 뛰어난 언변과 처세술로 황제의 눈에 들었다. 궁정에서 살아남는 일이 그에겐 무엇보다 중요하다."
+  },
+  "19": {
+    "role": "대주교",
+    "traits": "온화함 · 독실함 · 소신이 뚜렷함",
+    "story": "성녀 레아를 가르친 스승이자 영원교의 수장. 교리에 충실하면서도 때로는 제자보다 유연하게 대처한다."
+  },
+  "20": {
+    "role": "재상 · 외교 사절",
+    "traits": "차분함 · 재치 · 융통성",
+    "story": "여왕을 대신해 제국과 무역 협상을 벌인다. 입버릇처럼 은퇴를 말하면서도 막상 일이 없으면 불안해한다."
+  },
+  "21": {
+    "role": "마왕",
+    "traits": "천진난만함 · 잔혹함",
+    "story": "인마대전에서 패한 뒤 황궁 지하에 갇힌 지 7년이 흘렀다. 지금도 유일한 친구는 자신을 쓰러뜨린 황제다."
+  }
 }
 const affiliation={
-1:'바르가 부족 연맹',2:'크로니아 귀족의회 · 친황제파',3:'영원교',4:'크로니아 제국 · 래더가문',5:'크로니아 제국 · 벨몬트 가문',6:'크로니아 황실 · 벨몬트 가문',7:'연화국 군대',8:'래더가문 · 릭스의 심복',9:'크로니아 제국군',10:'황실 친위기사단',11:'크로니아 제국 · 래더가문',12:'연화국 왕실',13:'연화국 최대 상회',14:'바르가 부족 연맹',15:'크로니아 황실',17:'바르가 부족 연맹',18:'크로니아 황실',19:'영원교',20:'연화국 조정',21:'마왕군'}
+1:'바르가 부족 연맹',2:'크로니아 귀족의회 · 친황제파',3:'영원교',4:'크로니아 제국 · 래더가문',5:'크로니아 제국 · 벨몬트 가문',6:'크로니아 황실 · 벨몬트 가문',7:'연화국 군대',8:'크로니아 제국 · 래더가문',9:'크로니아 제국군',10:'황실 친위기사단',11:'크로니아 제국 · 래더가문',12:'연화국 왕실',13:'연화국 최대 상회',14:'바르가 부족 연맹',15:'크로니아 황실',17:'바르가 부족 연맹',18:'크로니아 황실',19:'영원교',20:'연화국 조정',21:'마왕군'}
 const family={
 1:['아버지 · 선대 대족장(사망)','여동생 · 시그나'],
 14:['아버지 · 선대 대족장(사망)','오빠 · 군다르'],
@@ -225,7 +247,7 @@ function unit(id){
 return [[24,'영원교'],[26,'래더가문'],[30,'바르가 부족 연맹'],[33,'마왕군'],[38,'연화국'],[40,'용병'],[48,'크로니아 제국'],[49,'크로니아 황실']].find(([end])=>id<=end)?.[1]}
 function show(id){
 let [,name,age,group]=[...people,...extras,...places].find(x=>x[0]==id)
-modal.innerHTML='<button class="close" aria-label="닫기" onclick="modal.close()">×</button>'+(age?`<div class="profile">${img(id,name)}<div class="bio"><small>${age}세</small><h2>${name}</h2><p class="short">${profiles[id].join("<br>")}</p><dl class="facts"><dt>소속</dt><dd>${affiliation[id]}</dd>${family[id]?'<dt>가족관계</dt><dd>'+family[id].map(line=>'<span>'+line+'</span>').join('')+'</dd>':''}</dl>${id==15?`<details><summary>스포일러 보기</summary><p>진정한 성녀는 엘라다. 정작 본인은 그 사실을 모른다.</p>${img(16,'성녀 엘라')}</details>`:''}</div></div>`:`<img class="wide" style="max-height:75vh;object-fit:contain" src="https://raw.githubusercontent.com/loop273/FJ/main/FI${id}.webp" alt=""><p style="text-align:center">${name}${id<50?'<span class="unit">소속 · '+unit(id)+'</span>':''}</p>`)
+modal.innerHTML='<button class="close" aria-label="닫기" onclick="modal.close()">×</button>'+(age?`<div class="profile">${img(id,name)}<div class="bio"><div class="rank">${profiles[id].role} · ${age}세</div><h2>${name}</h2><p class="short">${profiles[id].story}</p><dl class="facts"><dt>소속</dt><dd>${affiliation[id]}</dd>${family[id]?'<dt>가족</dt><dd>'+family[id].map(line=>'<span>'+line+'</span>').join('')+'</dd>':''}<dt>성격</dt><dd>${profiles[id].traits}</dd></dl>${id==15?`<details><summary>스포일러 보기</summary><p>진정한 성녀는 엘라다. 정작 본인은 그 사실을 모른다.</p>${img(16,'성녀 엘라')}</details>`:''}</div></div>`:`<img class="wide" style="max-height:75vh;object-fit:contain" src="https://raw.githubusercontent.com/loop273/FJ/main/FI${id}.webp" alt=""><p style="text-align:center">${name}${id<50?'<span class="unit">소속 · '+unit(id)+'</span>':''}</p>`)
 modal.showModal();modal.scrollTop=0}
 modal.onclick=e=>{if(e.target==modal)modal.close()}
 const nations=[
