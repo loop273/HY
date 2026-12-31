@@ -56,7 +56,7 @@ const people=`15|엘라 로웬|21|황실
 7|무진|29|연화국
 13|소현|27|연화국
 21|프렌|28|마왕`.split('\n').map(x=>x.split('|'))
-const extras='교단 고위성기사/교단 사제/교단 성기사/래더가 마법사/래더가 흑기사/부족 전사/부족 주술사/부족민(여)/부족민(남)/스켈레톤 나이트/스켈레톤 로드/스켈레톤 메이지/왕국 신하(여)/왕국 신하(남)/왕국 음양술사/왕국 전사/왕국 정예전사/용병 마법사/용병 전사/제국 고위기사/제국 귀족(여)/제국 귀족(남)/제국 기사/제국 대마법사/제국 마법사/제국 평민(여)/제국 평민(남)/황실 친위대'.split('/').map((x,i)=>[22+i,x])
+const extras='교단 고위성기사/교단 사제/교단 성기사/래더가문 마법사/래더가문 흑기사/부족 전사/부족 주술사/부족민(여)/부족민(남)/스켈레톤 나이트/스켈레톤 로드/스켈레톤 메이지/왕국 신하(여)/왕국 신하(남)/왕국 음양술사/왕국 전사/왕국 정예전사/용병 마법사/용병 전사/제국 고위기사/제국 귀족(여)/제국 귀족(남)/제국 기사/제국 대마법사/제국 마법사/제국 평민(여)/제국 평민(남)/황실 친위대'.split('/').map((x,i)=>[22+i,x])
 const places='동토/래더 공작가 저택/바르가 천막촌/산악지대/성당/숲지대/연화국 궁궐/연화국/지하감옥/초원/크로니아 제국/크로니아 황궁'.split('/').map((x,i)=>[50+i,x])
 
 const main=document.querySelector('main'),modal=document.querySelector('dialog')
@@ -81,7 +81,7 @@ const nations=[
 ['연화국',[12,20,7,13]],
 ['마왕',[21]]]
 const brief={
-1:'부족을 이끄는 대족장',2:'탐욕스러운 의장',3:'원칙을 지키는 성녀',4:'제국 유일의 천외',5:'파면된 전 의장',6:'황제를 불신하는 황후',7:'여왕의 충신인 대장군',8:'릭스를 따르는 전사',9:'북방 전선의 총사령관',10:'충직한 친위기사단장',11:'래더 가문의 가주',12:'야심 찬 연화국 여왕',13:'여왕의 동생이자 상회장',14:'평화를 꿈꾸는 사절',15:'황제를 사모하는 시녀',17:'회색 악몽이라 불린 전사',18:'처세에 능한 보좌관',19:'레아의 스승인 대주교',20:'협상에 능한 재상',21:'황제의 옛 친구이자 마왕'}
+1:'부족을 이끄는 대족장',2:'탐욕스러운 의장',3:'원칙을 지키는 성녀',4:'제국 유일의 천외',5:'파면된 전 의장',6:'황제를 불신하는 황후',7:'여왕의 충신인 대장군',8:'릭스를 따르는 전사',9:'북방 전선의 총사령관',10:'충직한 친위기사단장',11:'래더가문의 가주',12:'야심 찬 연화국 여왕',13:'여왕의 동생이자 상회장',14:'평화를 꿈꾸는 사절',15:'황제를 사모하는 시녀',17:'회색 악몽이라 불린 전사',18:'처세에 능한 보좌관',19:'레아의 스승인 대주교',20:'협상에 능한 재상',21:'황제의 옛 친구이자 마왕'}
 function roster(ids){
 return '<div class="grid roster">'+ids.map(id=>{
 const person=people.find(x=>+x[0]===id)
@@ -91,20 +91,20 @@ function castView(label){
 const support=(title,ids)=>'<h3 class="realm">'+title+'</h3><div class="grid">'+cards(ids.map(id=>extras[id-22]))+'</div>'
 const groups={
 '황실':[49],'제국':[44,41,42,43,46,45,47,48],
-'영원교':[23,24,22],'래더가':[26,25],
+'영원교':[23,24,22],'래더가문':[26,25],
 '바르가':[27,28,29,30],'연화국':[34,35,36,37,38],
 '마왕':[31,32,33],'용병':[39,40]}
 if(label==='단역')return [
-['크로니아 제국',[...groups.황실,...groups.제국,...groups.영원교,...groups.래더가]],
+['크로니아 제국',[...groups.황실,...groups.제국,...groups.영원교,...groups.래더가문]],
 ['바르가 부족 연맹',groups.바르가],['연화국',groups.연화국],
 ['마왕군',groups.마왕],['용병',groups.용병]
 ].map(([title,ids])=>support(title,ids)).join('')
 if(label==='주연 전체')return nations.map(([title,ids])=>'<h3 class="realm">'+title+'</h3>'+roster(ids)).join('')
 if(label==='천외')return '<h3 class="realm">천외 · 일인군단</h3><p>홀로 군단에 맞설 수 있다고 인정받은 강자들.</p>'+roster([21,4,1,17,12,7])
-return roster(label==="래더가"?[11,4,8]:nations.flatMap(x=>x[1]).filter(id=>people.find(x=>+x[0]===id)[3]===label))+(groups[label]?support("단역",groups[label]):"")
+return roster(label==="래더가문"?[11,4,8]:nations.flatMap(x=>x[1]).filter(id=>people.find(x=>+x[0]===id)[3]===label))+(groups[label]?support("단역",groups[label]):"")
 }
 function tabs(world,n=0){
-let labels=world?['전체','연대기','세 나라','제국의 권력과 천외','장소']:['주연 전체','황실','제국','영원교','래더가','바르가','연화국','마왕','천외','단역']
+let labels=world?['전체','연대기','세 나라','제국의 권력과 천외','장소']:['주연 전체','황실','제국','영원교','래더가문','바르가','연화국','마왕','천외','단역']
 document.querySelector('.tabs').innerHTML=labels.map((x,i)=>`<button class="${i==n?'on':''}" onclick="tabs(${world},${i})">${x}</button>`).join('')
 const chapter=n=>n==3?'<div class="grid place">'+cards(places)+'</div>':'<article>'+lore[n].map(([id,t,p])=>(id?'<img class="wide" src="https://raw.githubusercontent.com/loop273/FJ/main/FI'+id+'.webp" alt="'+places[id-50][1]+'">':'')+'<h3>'+t+'</h3><p>'+p+'</p>').join('')+'</article>'
 document.querySelector('#content').innerHTML=world?(n?chapter(n-1):labels.slice(1).map((label,i)=>'<h2 class="chapter"><small>0'+(i+1)+'</small>'+label+'</h2>'+chapter(i)).join('')):castView(labels[n])
