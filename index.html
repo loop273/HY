@@ -89,12 +89,15 @@ return `<button class="person" onclick="show(${id})"><img loading="lazy" src="ht
 }).join('')+'</div>'}
 function castView(label){
 const support=(title,ids)=>'<h3 class="realm">'+title+'</h3><div class="grid">'+cards(ids.map(id=>extras[id-22]))+'</div>'
-const groups={'황실':[49],'제국':[44,41,42,43,46],'영원교':[23],'래더가':[26]}
+const groups={
+'황실':[49],'제국':[44,41,42,43,46,45,47,48],
+'영원교':[23,24,22],'래더가':[26,25],
+'바르가':[27,28,29,30],'연화국':[34,35,36,37,38],
+'마왕':[31,32,33],'용병':[39,40]}
 if(label==='단역')return [
-['크로니아 제국',[49,44,41,42,43,46,45,47,48,23,24,22,26,25]],
-['바르가 부족 연맹',[27,28,29,30]],
-['연화국',[34,35,36,37,38]],
-['마왕군',[31,32,33]],['용병',[39,40]]
+['크로니아 제국',[...groups.황실,...groups.제국,...groups.영원교,...groups.래더가]],
+['바르가 부족 연맹',groups.바르가],['연화국',groups.연화국],
+['마왕군',groups.마왕],['용병',groups.용병]
 ].map(([title,ids])=>support(title,ids)).join('')
 if(label==='주연 전체')return nations.map(([title,ids])=>'<h3 class="realm">'+title+'</h3>'+roster(ids)).join('')
 if(label==='천외')return '<h3 class="realm">천외 · 일인군단</h3><p>홀로 군단에 맞설 수 있다고 인정받은 강자들. 인마대전에서 유래한 칭호다.</p>'+roster([4,1,17,12,7,21])
