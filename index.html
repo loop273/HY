@@ -42,6 +42,15 @@ h1 .wordmark,.brand .wordmark{display:block;width:100%;height:auto;margin:0}
 .brand .wordmark{width:116px}
 .brand svg:first-child{stroke:#cec4ba;width:28px}
 @media(max-width:760px){h1{width:min(80vw,390px);margin:18px 0}.brand .wordmark{width:min(29vw,112px)}}
+
+header{position:sticky;top:0;z-index:4}.bar{top:76px}
+#music{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 11px;border:1px solid #bea57a70;color:#e2d5be;font:13px Georgia;letter-spacing:1px}
+#music svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#music[aria-pressed=true]{color:#ffd69e;border-color:#c29766;background:#382325}
+#music[aria-pressed=false] .waves,#music[aria-pressed=true] .mute{display:none}
+#musicStatus:not(:empty){position:fixed;top:82px;right:4%;background:#251e21;color:white;padding:12px;font:14px m;z-index:6}
+@media(max-width:760px){.bar{top:62px}#music{padding:0;width:36px;min-height:36px}#music span{display:none}nav{gap:2.5vw}#musicStatus:not(:empty){top:68px}}
+@media(max-width:370px){header{padding:0 2%}.brand .wordmark{width:24vw}nav{font-size:12px}}
 </style>
 <header><a aria-label="반란 D-3 홈" class=brand href="#home"><svg viewBox="0 0 40 46" fill="none" stroke="#d9b57e" stroke-width="1.6"><path d="M20 2l4 12 6-6-1 10 9-7-6 16H8L2 11l9 7-1-10 6 6zM8 31h24M11 35l9 9 9-9M20 13v27M15 21l5-6 5 6-5 5z"/></svg><svg xmlns="http://www.w3.org/2000/svg" class="wordmark" aria-hidden="true" viewBox="0 0 400 112">
 <g fill="#e8e4df" fill-rule="evenodd">
@@ -54,7 +63,8 @@ h1 .wordmark,.brand .wordmark{display:block;width:100%;height:auto;margin:0}
 <path d="M225 15H269L296 39V71L270 94H225L233 86V23ZM248 21V88H264L281 69V41L263 21Z"/>
 <path d="M301 55L311 50H331L337 47L329 59H309Z"/>
 <path d="M342 29L349 15H397L368 49H381L395 62V80L377 94H350L341 79L355 87H372L381 77V63L372 55H353L379 22H354Z"/>
-</g></svg></a><nav><a href="#comic">프롤로그</a><a href="#world">세계관</a><a href="#cast">캐릭터</a></nav></header><main></main><dialog></dialog>
+</g></svg></a><nav><a href="#comic">프롤로그</a><a href="#world">세계관</a><a href="#cast">캐릭터</a><button id="music" type="button" aria-label="배경음악 켜기" title="배경음악 켜기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="mute" d="m16 10 5 5m0-5-5 5"/><path class="waves" d="M16 8q4 4 0 8m3-11q6 7 0 14"/></svg><span>BGM</span></button></nav></header>
+<audio id="bgm" preload="none" loop src="https://raw.githubusercontent.com/loop273/FJ/main/contemporary%20live%20band.mp3"></audio><div id="musicStatus" role="status"></div><main></main><dialog></dialog>
 <script>
 const people=`15|엘라 로웬|21|황실
 6|마스 벨몬트|25|황실
@@ -255,6 +265,27 @@ main.innerHTML='<div class="bar"><a href="#home">← 홈</a><b>프롤로그</b><
 main.innerHTML='<section class="page"><small>'+(w?'WORLD':'CHARACTERS')+'</small><h2>'+(w?'세계관':'캐릭터')+'</h2><div class="tabs"></div><div id="content"></div><footer>'+(w?'<a href="#cast">캐릭터 만나기 →</a>':'<a href="#home">처음으로 ↑</a>')+'</footer></section>';tabs(w)
 }else main.innerHTML=home
 scrollTo(0,0)}
+const bgm=document.getElementById('bgm'),musicButton=document.getElementById('music'),musicStatus=document.getElementById('musicStatus')
+bgm.volume=0.4
+function syncMusic(){
+ const active=!bgm.paused&&!bgm.error
+ musicButton.setAttribute('aria-pressed',String(active))
+ musicButton.title=active?'배경음악 끄기':'배경음악 켜기'
+ musicButton.setAttribute('aria-label',musicButton.title)
+}
+for(const event of ['play','pause','playing'])bgm.addEventListener(event,syncMusic)
+function musicError(){
+ syncMusic()
+ musicStatus.textContent='음악을 재생할 수 없어요. 다시 눌러 주세요.'
+ setTimeout(()=>musicStatus.textContent='',4500)
+}
+bgm.addEventListener('error',musicError)
+musicButton.onclick=async()=>{
+ musicStatus.textContent=''
+ if(bgm.error)bgm.load()
+ if(!bgm.paused){bgm.pause();return}
+ try{await bgm.play()}catch(e){if(e.name!=='AbortError')musicError()}
+}
 onhashchange=render;render()
 
 </script>
